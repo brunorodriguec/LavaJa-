@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LavaJá - Landing Page</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+  <header class="py-8 bg-white shadow">
+    <div class="max-w-3xl mx-auto px-4 flex items-center gap-4">
+      <!-- Logo SVG -->
+      <div class="flex-shrink-0">
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo LavaJá">
+          <circle cx="32" cy="32" r="30" fill="#0369A1" />
+          <path d="M32 16c-4 6-8 8-8 14 0 6 4 12 8 12s8-6 8-12c0-6-4-8-8-14z" fill="#fff" />
+          <text x="32" y="44" text-anchor="middle" font-family="Verdana, sans-serif" font-size="12" fill="#fff">LJ</text>
+        </svg>
+      </div>
+      <div>
+        <h1 class="text-3xl sm:text-4xl font-bold">LavaJá</h1>
+        <p class="text-sm sm:text-lg text-gray-600 mt-1">O sistema simples e inteligente para profissionais de lavagem de carros e motos</p>
+      </div>
+    </div>
+  </header> 
+
+  <section class="max-w-3xl mx-auto mt-12 text-center px-4">
+    <h2 class="text-3xl font-semibold">Tenha mais clientes, menos trabalho manual</h2>
+    <p class="text-gray-600 mt-4">
+      Agendamentos, gestão de clientes, página da sua empresa e confirmações automáticas — tudo em um único lugar.
+    </p>
+
+    <div class="mt-8 space-y-4">
+      <div class="bg-white shadow p-4 rounded-xl">Crie sua página da empresa em 2 minutos</div>
+      <div class="bg-white shadow p-4 rounded-xl">Receba agendamentos online e notificações</div>
+      <div class="bg-white shadow p-4 rounded-xl">Organize clientes, histórico e serviços</div>
+    </div>
+
+    <div class="mt-10 grid gap-4 sm:grid-cols-2 items-start">
+      <a href="https://wa.me/5599999999999" target="_blank" class="inline-block bg-blue-600 text-white px-6 py-3 rounded-xl text-lg shadow hover:bg-blue-700 text-center">Quero testar</a>
+
+      <!-- Simple contact form using formsubmit.co (replace EMAIL with your address) -->
+      <form action="https://formsubmit.co/YOUR_EMAIL_HERE" method="POST" class="bg-white p-4 rounded-xl shadow">
+        <input type="hidden" name="_subject" value="Novo interesse - LavaJá" />
+        <input type="hidden" name="_captcha" value="false" />
+        <label class="block text-sm">Nome / Empresa
+          <input name="name" required class="w-full mt-1 p-2 border rounded" placeholder="Ex: João - Lava Rápido" />
+        </label>
+        <label class="block text-sm mt-2">WhatsApp
+          <input name="whatsapp" required class="w-full mt-1 p-2 border rounded" placeholder="55 9XXXXXXXX" />
+        </label>
+        <label class="block text-sm mt-2">Mensagem (opcional)
+          <input name="message" class="w-full mt-1 p-2 border rounded" placeholder="Ex: Quero testar por 7 dias" />
+        </label>
+        <button type="submit" class="mt-3 bg-green-600 text-white px-4 py-2 rounded">Enviar interesse</button>
+        <p class="text-xs text-gray-500 mt-2">Substitua <code>YOUR_EMAIL_HERE</code> no atributo <code>action</code> pelo seu e-mail para receber mensagens.</p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="mt-16 py-6 text-center text-gray-500">
+    © 2025 LavaJá
+  </footer>
+</body>
+</html>

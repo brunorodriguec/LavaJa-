@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LavaJá - Landing Page</title>
+  <meta name="description" content="LavaJá — agendamentos online e gestão simples para profissionais de lavagem de carros e motos. Página, agenda e confirmações automáticas para você vender mais." />
+  <!-- Open Graph -->
+  <meta property="og:title" content="LavaJá — Agendamentos para lavagem de carros e motos" />
+  <meta property="og:description" content="Agendamentos online, página da sua empresa e gestão de serviços — tudo simples e rápido." />
+  <meta property="og:image" content="/favicon.png" />
+  <meta property="og:url" content="https://lava-ja.vercel.app" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><circle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%230369A1%22/><text x=%2232%22 y=%2239%22 font-size=%2218%22 font-family=%22Verdana%2C%20sans-serif%22 text-anchor=%22middle%22 fill=%22%23fff%22>LJ</text></svg>" />
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-gray-50 text-gray-800">
@@ -36,11 +43,22 @@
       <div class="bg-white shadow p-4 rounded-xl">Organize clientes, histórico e serviços</div>
     </div>
 
+    <!-- How it works -->
+    <div class="mt-10 bg-white p-6 rounded-xl shadow">
+      <h3 class="text-xl font-semibold">Como funciona (3 passos)</h3>
+      <ol class="mt-4 text-left list-decimal list-inside space-y-2">
+        <li><strong>Crie sua página</strong> — coloque logo, serviços e horários.</li>
+        <li><strong>Receba agendamentos</strong> — clientes escolhem data e horário online.</li>
+        <li><strong>Confirme e atenda</strong> — confirme no painel e receba o cliente no horário.</li>
+      </ol>
+    </div>
+
     <div class="mt-10 grid gap-4 sm:grid-cols-2 items-start">
-      <a href="https://wa.me/5599999999999" target="_blank" class="inline-block bg-blue-600 text-white px-6 py-3 rounded-xl text-lg shadow hover:bg-blue-700 text-center">Quero testar</a>
+      <!-- WhatsApp link opens compose with message (no recipient) -->
+      <a href="https://wa.me/?text=Ol%C3%A1%2C%20quero%20testar%20o%20LavaJ%C3%A1%20-%20https%3A%2F%2Flava-ja.vercel.app" target="_blank" class="inline-block bg-blue-600 text-white px-6 py-3 rounded-xl text-lg shadow hover:bg-blue-700 text-center">Quero testar</a>
 
       <!-- Simple contact form using formsubmit.co (replace EMAIL with your address) -->
-      <form action="https://formsubmit.co/jogosnariz@gmail.com" method="POST" class="bg-white p-4 rounded-xl shadow">
+      <form id="lead-form" action="https://formsubmit.co/jogosnariz@gmail.com" method="POST" class="bg-white p-4 rounded-xl shadow">
         <input type="hidden" name="_subject" value="Novo interesse - LavaJá" />
         <input type="hidden" name="_captcha" value="false" />
         <label class="block text-sm">Nome / Empresa
@@ -53,9 +71,38 @@
           <input name="message" class="w-full mt-1 p-2 border rounded" placeholder="Ex: Quero testar por 7 dias" />
         </label>
         <button type="submit" class="mt-3 bg-green-600 text-white px-4 py-2 rounded">Enviar interesse</button>
-        <p class="text-xs text-gray-500 mt-2">Substitua <code>YOUR_EMAIL_HERE</code> no atributo <code>action</code> pelo seu e-mail para receber mensagens.</p>
+        <p class="text-xs text-gray-500 mt-2">Você receberá uma confirmação por e-mail. Para visualizar um envio de teste, abra a página com <code>?preview=1</code></p>
       </form>
     </div>
+
+    <!-- Thank you modal (preview only) -->
+    <div id="thankyou" class="hidden fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+      <div class="bg-white p-6 rounded-lg max-w-sm text-center">
+        <h3 class="text-xl font-semibold">Obrigado!</h3>
+        <p class="mt-3 text-gray-600">Recebemos seu interesse. Vamos entrar em contato pelo WhatsApp em breve.</p>
+        <button id="close-thankyou" class="mt-4 bg-blue-600 text-white px-4 py-2 rounded">Fechar</button>
+      </div>
+    </div>
+
+    <script>
+      // Preview mode: if URL has ?preview=1, intercept submit and show local thank-you modal
+      const preview = new URLSearchParams(location.search).has('preview');
+      const form = document.getElementById('lead-form');
+      const thankyou = document.getElementById('thankyou');
+      const close = document.getElementById('close-thankyou');
+      if (form) {
+        form.addEventListener('submit', function(e) {
+          if (preview) {
+            e.preventDefault();
+            thankyou.classList.remove('hidden');
+            form.reset();
+          } else {
+            // allow normal submission (to FormSubmit)
+          }
+        });
+      }
+      if (close) close.addEventListener('click', () => thankyou.classList.add('hidden'));
+    </script>
   </section>
 
   <footer class="mt-16 py-6 text-center text-gray-500">
@@ -63,4 +110,5 @@
   </footer>
 </body>
 </html>
+
 

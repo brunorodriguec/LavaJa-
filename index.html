@@ -58,7 +58,7 @@
       <a href="https://wa.me/?text=Ol%C3%A1%2C%20quero%20testar%20o%20LavaJ%C3%A1%20-%20https%3A%2F%2Flava-ja.vercel.app" target="_blank" class="inline-block bg-blue-600 text-white px-6 py-3 rounded-xl text-lg shadow hover:bg-blue-700 text-center">Quero testar</a>
 
       <!-- Simple contact form using formsubmit.co (replace EMAIL with your address) -->
-      <form id="lead-form" action="https://formsubmit.co/jogosnariz@gmail.com" method="POST" class="bg-white p-4 rounded-xl shadow">
+      <form id="lead-form" action="https://formsubmit.co/lavajaapp0@gmail.com" method="POST" class="bg-white p-4 rounded-xl shadow">
         <input type="hidden" name="_subject" value="Novo interesse - LavaJá" />
         <input type="hidden" name="_captcha" value="false" />
         <label class="block text-sm">Nome / Empresa
@@ -75,7 +75,7 @@
       </form>
     </div>
 
-    <!-- Thank you modal (preview only) -->
+    <!-- Thank you modal -->
     <div id="thankyou" class="hidden fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center">
       <div class="bg-white p-6 rounded-lg max-w-sm text-center">
         <h3 class="text-xl font-semibold">Obrigado!</h3>
@@ -85,68 +85,68 @@
     </div>
 
     <script>
-  (function() {
-    const form = document.getElementById('lead-form');
-    const thankyou = document.getElementById('thankyou');
-    const close = document.getElementById('close-thankyou');
-    const preview = new URLSearchParams(location.search).has('preview');
+      (function() {
+        const form = document.getElementById('lead-form');
+        const thankyou = document.getElementById('thankyou');
+        const close = document.getElementById('close-thankyou');
+        const preview = new URLSearchParams(location.search).has('preview');
 
-    async function postForm(formEl) {
-      const url = formEl.action;
-      const formData = new FormData(formEl);
-      // Formsubmit aceita post direto do browser; fazemos fetch para não navegar.
-      const resp = await fetch(url, {
-        method: 'POST',
-        body: formData,
-        mode: 'cors',
-        redirect: 'follow'
-      });
-      return resp;
-    }
-
-    if (!form) return;
-
-    form.addEventListener('submit', async function(e) {
-      e.preventDefault();
-
-      // Se preview, apenas mostra modal (não envia)
-      if (preview) {
-        form.reset();
-        thankyou.classList.remove('hidden');
-        return;
-      }
-
-      // Desabilita botão para evitar envios duplicados
-      const submitBtn = form.querySelector('[type="submit"]');
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.classList.add('opacity-60');
-      }
-
-      try {
-        const res = await postForm(form);
-        // Se tudo OK (Formsubmit normalmente retorna 200/302) mostramos modal
-        if (res.ok || res.type === 'opaqueredirect' || res.status === 0) {
-          form.reset();
-          thankyou.classList.remove('hidden');
-        } else {
-          // Caso o fetch indique problema, tenta abrir fallback: enviar normalmente (vai navegar)
-          alert('Erro ao enviar formulário. Tente novamente ou recarregue a página.');
+        async function postForm(formEl) {
+          const url = formEl.action;
+          const formData = new FormData(formEl);
+          // Formsubmit aceita post direto do browser; fazemos fetch para não navegar.
+          const resp = await fetch(url, {
+            method: 'POST',
+            body: formData,
+            mode: 'cors',
+            redirect: 'follow'
+          });
+          return resp;
         }
-      } catch (err) {
-        console.error('Erro no envio do form:', err);
-        alert('Erro de rede ao enviar. Verifique sua conexão e tente novamente.');
-      } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.classList.remove('opacity-60');
-        }
-      }
-    });
 
-    if (close) close.addEventListener('click', () => thankyou.classList.add('hidden'));
-  })();
-</script>
+        if (!form) return;
+
+        form.addEventListener('submit', async function(e) {
+          e.preventDefault();
+
+          // Se preview, apenas mostra modal (não envia)
+          if (preview) {
+            form.reset();
+            thankyou.classList.remove('hidden');
+            return;
+          }
+
+          // Desabilita botão para evitar envios duplicados
+          const submitBtn = form.querySelector('[type="submit"]');
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-60');
+          }
+
+          try {
+            const res = await postForm(form);
+            // Se tudo OK (Formsubmit normalmente retorna 200/302) mostramos modal
+            if (res.ok || res.type === 'opaqueredirect' || res.status === 0) {
+              form.reset();
+              thankyou.classList.remove('hidden');
+            } else {
+              // Caso o fetch indique problema, tenta abrir fallback: enviar normalmente (vai navegar)
+              alert('Erro ao enviar formulário. Tente novamente ou recarregue a página.');
+            }
+          } catch (err) {
+            console.error('Erro no envio do form:', err);
+            alert('Erro de rede ao enviar. Verifique sua conexão e tente novamente.');
+          } finally {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.classList.remove('opacity-60');
+            }
+          }
+        });
+
+        if (close) close.addEventListener('click', () => thankyou.classList.add('hidden'));
+      })();
+    </script>
   </section>
 
   <footer class="mt-16 py-6 text-center text-gray-500">
@@ -154,5 +154,3 @@
   </footer>
 </body>
 </html>
-
-
